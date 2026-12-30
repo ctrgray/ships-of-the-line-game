@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0c3b5e">
+<title>Ships of the Line</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="game"></canvas>
+
+<div id="hud" hidden>
+  <div class="left">
+    <div class="hp" id="hpBar"><i id="hpFill"></i><span id="hpText">100</span></div>
+    <div class="buttons">
+      <button id="muteBtn" class="chip" aria-label="Sound">🔊</button>
+      <button id="pauseBtn" class="chip" aria-label="Pause">II</button>
+      <button id="endBtn" class="chip">End</button>
+    </div>
+  </div>
+  <div class="boss" id="bossBar" hidden><i id="bossFill"></i><span id="bossText"></span></div>
+  <div class="fleet" id="fleet"></div>
+</div>
+
+<div id="menu" class="overlay">
+  <div class="panel">
+    <button id="menuMute" class="chip corner" aria-label="Sound">🔊</button>
+    <h1><small>Ships of</small> the Line</h1>
+    <p class="how"><b>Left wheel</b> sails: up and down for speed, sideways to turn. She glides on when you ease off, so pull back to brake. <b>Drag the right dial</b> to aim: direction and distance. <b>Tap it</b> to fire.</p>
+    <p class="how best">Best on mobile in landscape mode</p>
+    <p id="noGL" class="how warn" hidden>This browser can't draw the sea (it needs WebGL 2). Try Safari or Chrome, up to date.</p>
+    <div class="levels" id="levels"></div>
+    <details class="how">
+      <summary>Dangers, and how to read them</summary>
+      <ul>
+        <li><b>Glowing gun ports</b> and a filling red dial: she's about to fire. A cannonball costs 34, so three sink you.</li>
+        <li><b>A ring closing on the water</b>: a shot lands there. Red means it will hit if you hold your course.</li>
+        <li><b>The yellow arrow</b> marks where your shot will land. If that's out of view, it points the way from the edge of the screen.</li>
+        <li><b>Your reticle turns red</b> when the shot should land. The chevrons ahead of a ship show where she'll be.</li>
+        <li><b>Wind</b> (the small dial) carries your shot downwind; the pale ring is where it would fall in a calm. You sail slowest straight into it.</li>
+        <li><b>Crackling ring</b>: lightning, −20. Follow the green arrows out.</li>
+        <li><b>Big wave</b>: point your white arrow at the green part of the ring. Side-on costs −20.</li>
+        <li><b>Crocodile</b>: the closing ring shows where it will land. Turn or brake to dodge it.</li>
+        <li>Islands and banks −10, rocks −25, crocodiles −15. A shot dropped onto the Redoutable's deck does double.</li>
+      </ul>
+    </details>
+    <a class="back" href="../" hidden>← All games</a>
+  </div>
+</div>
+
+<div id="over" class="overlay" hidden>
+  <div class="panel">
+    <h2 id="overTitle">Sunk</h2>
+    <div class="final" id="finalScore">0</div>
+    <p class="stats" id="stats"></p>
+    <button id="nextBtn" class="big" hidden>Next level</button>
+    <button id="againBtn" class="big">Sail again</button>
+    <button id="levelsBtn" class="link">Choose level</button>
+    <a class="back" href="../" hidden>← All games</a>
+  </div>
+</div>
+
+<div id="pause" class="overlay" hidden><div class="paused"><h1>At anchor</h1><p>Tap to sail on</p></div></div>
+
+<script>if (location.pathname.includes('/games/')) document.querySelectorAll('a.back').forEach(a => { a.hidden = false; });</script>
+<script src="audio.js"></script>
+<script src="gfx.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
